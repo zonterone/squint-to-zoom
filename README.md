@@ -35,7 +35,7 @@ The joke is on e-commerce, not on people with poor eyesight.
   `eyeSquint` score was dropped because it drifts with gaze direction.
 - **A smile blocks the store**: laughing narrows the eyes like a squint does, so the zoom has to stop anyway. The full-screen
   block makes that visible and absurd.
-- **Design**: the marketplace variant (B) of the three in `prototype/shop.html`.
+- **Design**: a dense marketplace, picked from three variants.
 - **Languages**: English and Russian, chosen from the browser languages, with English as the fallback. A switch in
   the header and on the start screen overrides that and keeps the choice in the URL (`?lang=ru`), so nothing is stored.
   Shared links leave it out. Texts live in `src/locales/`. Brand names stay the same in both. Link previews are English only, because crawlers do not run the page.
@@ -45,18 +45,14 @@ The joke is on e-commerce, not on people with poor eyesight.
 - **Scope of v1**: desktop and mobile.
 - **License**: MIT.
 
-## Prototype
+## How the signal was tested
 
-A throwaway page in `prototype/` that tested the signal before the store was built: camera, live signal graph, one
-image. Up to v3 it compared `eyeSquint`, eyelid opening and both together. Since v3.1 it uses eyelid opening relative to
-calm eyes.
-
-```sh
-cd prototype && npm install && npm run dev
-```
+A throwaway page with a camera, a live signal graph and one image tested the signal before the store was built. Up to v3 it
+compared `eyeSquint`, eyelid opening and both together. Since v3.1 it uses eyelid opening relative to calm eyes. The page
+and the three store designs are in `prototype/` in the first commit.
 
 A run passes if all 5 prompted squints trigger zoom within 0.5 s and 30 s of calm reading causes no false zoom.
-The prototype passes if 5 of 6 runs pass: person A with glasses, A without glasses and person B, two runs each.
+The signal passes if 5 of 6 runs pass: person A with glasses, A without glasses and person B, two runs each.
 
 ### Result, 2026-12-30 (v2.1): not passed
 
