@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PROTOTYPE v3.1: squint signal</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; display: flex; min-height: 100vh; font: 14px/1.5 system-ui, sans-serif; color: #191919; background: #fff; }
+      aside { width: 380px; flex: none; padding: 16px; border-right: 1px solid #ddd; background: #fff; position: relative; z-index: 1; }
+      main { flex: 1; display: grid; grid-template-rows: auto 1fr; place-items: center; padding: 16px; overflow: hidden; }
+      video { width: 160px; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); background: #eee; }
+      canvas { width: 348px; height: 140px; }
+      fieldset { border: 0; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+      table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      th, td { text-align: right; font-weight: normal; padding: 2px 4px; }
+      th:first-child { text-align: left; }
+      thead, small { color: #666; }
+      i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+      pre { font-size: 12px; white-space: pre-wrap; user-select: all; }
+      #message { min-height: 2.4em; margin: 0; font-size: 28px; text-align: center; }
+      #reading { max-width: 520px; font-size: 20px; }
+      #product { width: 280px; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <b>PROTOTYPE v3.1, throwaway</b><br />
+      <small>Is the squint signal good enough? Video never leaves this browser.</small>
+      <p><video id="video" muted playsinline></video></p>
+      <button id="start">Start camera</button>
+      <fieldset id="controls" disabled>
+        <label>Person <input id="person" placeholder="A, glasses" /></label>
+        <button id="calibrate">1. Calibrate (8 s)</button>
+        <button id="calm" disabled>2. Calm test (30 s)</button>
+        <button id="squint" disabled>3. Squint test (5 prompts)</button>
+        <button id="save">4. Save recording (numbers only, no video)</button>
+      </fieldset>
+      <canvas id="graph" width="696" height="280"></canvas>
+      <table>
+        <thead><tr><th></th><th>now</th><th>calm / limit</th><th>openness</th><th>zoom</th></tr></thead>
+        <tbody id="state"></tbody>
+      </table>
+      <small id="status"></small>
+      <pre id="results"></pre>
+    </aside>
+    <main>
+      <p id="message">Start the camera</p>
+      <svg id="product" viewBox="0 0 280 340" font-family="Georgia, serif" text-anchor="middle">
+        <rect x="70" y="20" width="140" height="36" rx="6" fill="#8a6d3b" />
+        <rect x="50" y="56" width="180" height="264" rx="24" fill="#eef5f7" stroke="#b9cdd3" stroke-width="2" />
+        <rect x="66" y="120" width="148" height="140" fill="#fffdf6" stroke="#d9cfb4" />
+        <text x="140" y="150" font-size="18">Artisanal Air</text>
+        <text x="140" y="170" font-size="10">Single-origin. Net wt. 0 g</text>
+        <g font-size="3.6">
+          <text x="140" y="196">Ingredients: air (may contain traces of other air).</text>
+          <text x="140" y="203">Do not open: doing so voids the contents.</text>
+          <text x="140" y="210">Best before: exhaling.</text>
+          <text x="140" y="217">Refill by leaving the lid off. Refills are not authorized.</text>
+          <text x="140" y="224">If you can read this, the prototype works.</text>
+        </g>
+      </svg>
+      <p id="reading" hidden>
+        Our story begins with a jar. For years the jar was empty, and customers told us it felt empty too. We listened. We
+        flew to a hillside, opened the jar, waited a respectful amount of time, and closed it again. The jar looks the same.
+        The price does not. Today every jar is filled by hand, inspected by eye, and shipped in a larger jar for protection.
+        Critics have called it weightless. We could not agree more. Please keep reading at your own pace until the timer
+        ends. Blink, look around and shift in your chair as you normally would.
+      </p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
