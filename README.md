@@ -41,7 +41,10 @@ The joke is on e-commerce, not on people with poor eyesight.
   Shared links leave it out. Texts live in `src/locales/`. Brand names stay the same in both. Link previews are English only, because crawlers do not run the page.
 - **Cursor or screen center, no gaze tracking**: webcam gaze error is about 4.5 cm, too coarse for a product grid.
 - **Stack**: Vite + TypeScript, no framework, no backend, no analytics. The model and WASM are self-hosted.
-- **Hosting**: Cloudflare Pages.
+- **Hosting**: Cloudflare Workers static assets, no server code. A push to `main` deploys through Workers Builds. Tests and the
+  build run inside `wrangler deploy` (see `wrangler.jsonc`), so a failure stops the deploy.
+- **Privacy is enforced**: the Content Security Policy in `public/_headers` blocks requests to other origins, so the page
+  cannot send video anywhere.
 - **Scope of v1**: desktop and mobile.
 - **License**: MIT.
 

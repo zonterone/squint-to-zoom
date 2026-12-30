@@ -1,6 +1,7 @@
 import { FaceLandmarker, type NormalizedLandmark } from '@mediapipe/tasks-vision'
 import wasmLoaderPath from '@mediapipe/tasks-vision/vision_wasm_internal.js?url'
 import wasmBinaryPath from '@mediapipe/tasks-vision/vision_wasm_internal.wasm?url'
+import modelAssetPath from './face_landmarker.task?url'
 import type { Reading } from './squint.ts'
 
 const RIGHT_EYE = [33, 160, 158, 133, 153, 144]
@@ -35,7 +36,7 @@ function loadLandmarker() {
   landmarkerLoad ??= FaceLandmarker.createFromOptions(
     { wasmLoaderPath, wasmBinaryPath },
     {
-      baseOptions: { modelAssetPath: '/face_landmarker.task' },
+      baseOptions: { modelAssetPath },
       runningMode: 'VIDEO',
       outputFaceBlendshapes: true,
     },
