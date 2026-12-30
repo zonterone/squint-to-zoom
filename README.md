@@ -5,7 +5,9 @@ while you squint at it. Built with MediaPipe Face Landmarker.
 
 The name: pinch-to-zoom, but with a squint.
 
-Status: the store works locally. Next steps: product photos, a test on real phones, deployment.
+Live: https://squint-to-zoom.zonterone.workers.dev
+
+Status: deployed. Next steps: a test on real phones and from Russia, product photos.
 
 ```sh
 npm install && npm run dev
@@ -48,52 +50,7 @@ The joke is on e-commerce, not on people with poor eyesight.
 - **Scope of v1**: desktop and mobile.
 - **License**: MIT.
 
-## How the signal was tested
-
-A throwaway page with a camera, a live signal graph and one image tested the signal before the store was built. Up to v3 it
-compared `eyeSquint`, eyelid opening and both together. Since v3.1 it uses eyelid opening relative to calm eyes. The page
-and the three store designs are in `prototype/` in the first commit.
-
-A run passes if all 5 prompted squints trigger zoom within 0.5 s and 30 s of calm reading causes no false zoom.
-The signal passes if 5 of 6 runs pass: person A with glasses, A without glasses and person B, two runs each.
-
-### Result, 2026-12-30 (v2.1): not passed
-
-| Runs | `eyeSquint` | Eyelid opening | Average |
-|---|---|---|---|
-| A, glasses | PASS, PASS | PASS, PASS | PASS, PASS |
-| A, no glasses | FAIL, FAIL | FAIL, PASS | FAIL, FAIL |
-| B | FAIL | FAIL | FAIL |
-
-B laughed through the second run, so it does not count.
-
-- Laughing looks like squinting: 4–5 false zooms in 30 s for A. Pausing on a smile brought that to 0.
-- Looking down looks like squinting to the eyelid signal, so calibration must cover the top, center and bottom of the page.
-- B nearly closed their eyes during calibration (eyelid gap 0.04). That probably explains the 1 to 3 missed squints of 5.
-- In 4 of the 6 calm runs with false zooms (v1 to v2.1), only one of the two signals misfired.
-
-### Recorded round, 2026-12-30 (v3): used to pick the v3.1 threshold
-
-- B could not calibrate, and the calibration was at fault: it compared the squint with a calm phase that still contained
-  the previous squint, and it rejected strong squints.
-- Relative to calm eyes, eyelid opening stayed at 0.82 or more when calm and dropped to 0.61 or less in every squint.
-- v3.1 starts zooming at 0.75 and reaches full zoom at 0.55, so calibration no longer depends on squint strength.
-- Replayed through v3.1, the recordings give 10 of 10 squints and no false zooms for A, and all 10 B calibrations work.
-  The threshold was picked on the same recordings, so a fresh round has to confirm it.
-
-### Control round, 2026-12-30 (v3.1): accepted
-
-| Run | False zooms | Squints seen | Slowest zoom | Result |
-|---|---|---|---|---|
-| A, glasses | 0 | 5 of 5 | 459 ms | PASS |
-| A, no glasses | 0 | 5 of 5 | 414 ms | PASS |
-| B | 0 | 5 of 5 | 411 ms | PASS |
-| B | 1 | 5 of 5 | 573 ms | FAIL |
-
-The round stopped after 4 of the 6 planned runs, so the 5 of 6 criterion was never reached. The signal is accepted anyway:
-it is good enough for a joke, and the "Squint manually" button covers the rest.
-
-Known limits:
+## Known limits
 
 - Two blinks within 0.7 s can cause a zoom of about 0.3 s.
 - A weak squint near the threshold zooms late.
